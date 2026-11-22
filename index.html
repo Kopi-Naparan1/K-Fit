@@ -3,23 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>K-FIT | Gym, Boxing, Muay Thai & Pilates in Valencia City</title>
+    <meta
+      name="description"
+      content="K-FIT is a fitness center on Sayre Highway, Valencia City, Bukidnon offering gym training, boxing, Muay Thai, and Pilates for all fitness levels."
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <nav>
+      <nav aria-label="Main navigation">
         <a href="#hero" class="logo">K-FIT</a>
         <ul class="nav-links">
           <li><a href="#hero">Home</a></li>
           <li><a href="#about">About Us</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="#coaches">Coaches</a></li>
+          <li><a href="#pricing">Pricing</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -34,14 +41,14 @@
             Gym, boxing, Muay Thai, and Pilates under one roof. Whatever your
             fitness level, there's a place for you at K-FIT.
           </p>
-        </div>
-        <div class="hero-buttons">
-          <a href="#pricing" class="btn btn-primary">View Membership</a>
-          <a href="#contact" class="btn btn-secondary">Contact Us</a>
+          <div class="hero-buttons">
+            <a href="#pricing" class="btn btn-primary">View Membership</a>
+            <a href="#contact" class="btn btn-secondary">Contact Us</a>
+          </div>
         </div>
       </section>
 
-      <section id="trust-strip">
+      <section id="trust-strip" aria-label="Highlights">
         <p>2,000+ Facebook followers</p>
         <p>5 training programs</p>
         <p>Beginner friendly</p>
@@ -60,96 +67,7 @@
           community that keeps you showing up.
         </p>
       </section>
-      <section id="gallery">
-        <h2>Gallery</h2>
-        <p>description</p>
-      </section>
-      <section id="coaches">
-        <h2>Meet the Coaches</h2>
-        <p>The people who will push you, and keep you safe while they do it.</p>
 
-        <div class="coaches-grid">
-          <article class="coach-card">
-            <img src="images/coach-1.jpg" alt="Coach TODO Name" />
-            <h3>Coach TODO Name</h3>
-            <p class="coach-role">Boxing and Muay Thai</p>
-            <p>
-              TODO: one or two sentences about experience and training style.
-            </p>
-          </article>
-          <article class="coach-card">
-            <img src="images/coach-2.jpg" alt="Coach TODO Name" />
-            <h3>Coach TODO Name</h3>
-            <p class="coach-role">Pilates and Mat Pilates</p>
-            <p>
-              TODO: one or two sentences about experience and training style.
-            </p>
-          </article>
-          <article class="coach-card">
-            <img src="images/coach-3.jpg" alt="Coach TODO Name" />
-            <h3>Coach TODO Name</h3>
-            <p class="coach-role">Strength and Conditioning</p>
-            <p>
-              TODO: one or two sentences about experience and training style.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section id="testimonials">
-        <h2>What Members Say</h2>
-
-        <div class="testimonials-grid">
-          <blockquote class="testimonial">
-            <p>"TODO: a real quote from a K-FIT member."</p>
-            <cite>TODO Member Name</cite>
-          </blockquote>
-          <blockquote class="testimonial">
-            <p>"TODO: a real quote from a K-FIT member."</p>
-            <cite>TODO Member Name</cite>
-          </blockquote>
-          <blockquote class="testimonial">
-            <p>"TODO: a real quote from a K-FIT member."</p>
-            <cite>TODO Member Name</cite>
-          </blockquote>
-        </div>
-      </section>
-      <section id="pricing">
-        <h2>Membership Pricing</h2>
-        <p>Simple plans, no hidden fees. Prices below are placeholders.</p>
-
-        <div class="pricing-grid">
-          <article class="price-card">
-            <h3>Day Pass</h3>
-            <p class="price">₱TODO</p>
-            <ul>
-              <li>Single gym visit</li>
-              <li>Access to all equipment</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary">Ask About It</a>
-          </article>
-
-          <article class="price-card featured">
-            <h3>Monthly</h3>
-            <p class="price">₱TODO<span>/month</span></p>
-            <ul>
-              <li>Unlimited gym access</li>
-              <li>Group classes included</li>
-              <li>Free fitness assessment</li>
-            </ul>
-            <a href="#contact" class="btn btn-primary">Join Now</a>
-          </article>
-
-          <article class="price-card">
-            <h3>Class Package</h3>
-            <p class="price">₱TODO<span>/10 sessions</span></p>
-            <ul>
-              <li>Boxing, Muay Thai, or Pilates</li>
-              <li>Coach-led sessions</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary">Ask About It</a>
-          </article>
-        </div>
-      </section>
       <section id="services">
         <h2>Our Services</h2>
         <p>
@@ -186,6 +104,215 @@
           </article>
         </div>
       </section>
+
+      <section id="gallery">
+        <h2>Gallery</h2>
+        <p>TODO: gallery description</p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img
+              src="images/g1.jpg"
+              alt="TODO: describe photo 1"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g2.jpg"
+              alt="TODO: describe photo 2"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g3.jpg"
+              alt="TODO: describe photo 3"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g4.jpg"
+              alt="TODO: describe photo 4"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g5.jpg"
+              alt="TODO: describe photo 5"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g6.jpg"
+              alt="TODO: describe photo 6"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g7.jpg"
+              alt="TODO: describe photo 7"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g8.jpg"
+              alt="TODO: describe photo 8"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="images/g9.jpg"
+              alt="TODO: describe photo 9"
+              width="600"
+              height="450"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="coaches">
+        <h2>Meet the Coaches</h2>
+        <p>The people who will push you, and keep you safe while they do it.</p>
+
+        <div class="coaches-grid">
+          <article class="coach-card">
+            <img
+              src="images/shie.jpg"
+              alt="Portrait of Coach Shierel Mae Lauga"
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3>Shierel Mae Lauga</h3>
+            <p class="coach-role">Functional Training & Weight Loss</p>
+            <p>
+              Coach Shie is a certified fitness coach with 6 years of experience
+              and a background in hybrid sports. She specializes in functional
+              fitness, weight management, bodybuilding, and muscle development,
+              with guidance in nutrition and recovery.
+            </p>
+          </article>
+
+          <article class="coach-card">
+            <img
+              src="images/curt.jpg"
+              alt="Portrait of Coach Curt Orlando Josh Ababat"
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3>Curt Orlando Josh Ababat</h3>
+            <p class="coach-role">Muay Thai & Strength Training</p>
+            <p>
+              Coach Curt specializes in Muay Thai, kickboxing, personal
+              coaching, and strength training. He helps clients improve striking
+              skills, build muscle, lose weight, and develop overall fitness.
+            </p>
+          </article>
+
+          <article class="coach-card">
+            <img
+              src="images/rowie.jpg"
+              alt="Portrait of Coach Rowie Portes"
+              width="400"
+              height="400"
+              loading="lazy"
+            />
+            <h3>Rowie Portes</h3>
+            <p class="coach-role">Boxing & Muay Thai</p>
+            <p>
+              Coach Rowie Portes specializes in boxing, Muay Thai, and
+              kickboxing. He focuses on improving fighting techniques, striking
+              combinations, speed, power, defense, and endurance through
+              structured training.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Membership Pricing</h2>
+        <p>Simple plans, no hidden fees.</p>
+        <!-- TODO: replace every ₱TODO with real prices before launch. -->
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Day Pass</h3>
+            <p class="price">₱TODO</p>
+            <ul>
+              <li>Single gym visit</li>
+              <li>Access to all equipment</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Ask About It</a>
+          </article>
+
+          <article class="price-card featured">
+            <h3>Monthly</h3>
+            <p class="price">₱TODO<span>/month</span></p>
+            <ul>
+              <li>Unlimited gym access</li>
+              <li>Group classes included</li>
+              <li>Free fitness assessment</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Join Now</a>
+          </article>
+
+          <article class="price-card">
+            <h3>Class Package</h3>
+            <p class="price">₱TODO<span>/10 sessions</span></p>
+            <ul>
+              <li>Boxing, Muay Thai, or Pilates</li>
+              <li>Coach-led sessions</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Ask About It</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="testimonials">
+        <h2>What Members Say</h2>
+        <!-- TODO: use real quotes with the member's permission. -->
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial">
+            <p>"TODO: a real quote from a K-FIT member."</p>
+            <cite>TODO Member Name</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"TODO: a real quote from a K-FIT member."</p>
+            <cite>TODO Member Name</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>"TODO: a real quote from a K-FIT member."</p>
+            <cite>TODO Member Name</cite>
+          </blockquote>
+        </div>
+      </section>
+
       <section id="contact">
         <h2>Visit or Message Us</h2>
         <p>Drop by for a free look around, or send us a message.</p>
@@ -194,25 +321,45 @@
           <p>
             <strong>Address:</strong> Sayre Highway, Valencia City, Bukidnon
           </p>
-          <p><strong>Phone:</strong> TODO</p>
+          <p><strong>Phone:</strong> <a href="tel:+63TODO">TODO</a></p>
           <p><strong>Hours:</strong> TODO</p>
           <p>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener"
+            <!-- TODO: replace with the real K-FIT profile URLs. -->
+            <a
+              href="https://www.facebook.com/TODO"
+              target="_blank"
+              rel="noopener noreferrer"
               >Facebook</a
             >
             |
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener"
+            <a
+              href="https://www.instagram.com/TODO"
+              target="_blank"
+              rel="noopener noreferrer"
               >Instagram</a
             >
           </p>
         </div>
 
-        <form class="contact-form" id="contact-form">
+        <!-- TODO: set action to a form backend (Formspree, Netlify Forms, or your own API). -->
+        <form class="contact-form" id="contact-form" action="#" method="post">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" required />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+          />
 
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+          />
 
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
@@ -221,6 +368,7 @@
         </form>
       </section>
     </main>
+
     <footer>
       <p>&copy; 2026 K-FIT. All rights reserved.</p>
       <p>Sayre Highway, Valencia City, Bukidnon</p>

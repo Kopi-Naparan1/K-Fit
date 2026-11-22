@@ -4,7 +4,7 @@
   --charcoal-light: #2a2a2a;
   --gold: #d4af37;
   --cream: #fdfbf7;
-
+  --gutter-min: 1.25rem;
   --font-heading: "Bebas Neue", sans-serif;
   --font-body: "Inter", sans-serif;
 }
@@ -14,6 +14,10 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -32,6 +36,12 @@ a {
   color: inherit;
 }
 
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 h1,
 h2,
 h3 {
@@ -43,28 +53,27 @@ h3 {
 
 /* ===== Sections ===== */
 section {
-  padding: 4rem 1.25rem;
+  /* side padding grows on wide screens so content stays within 1100px */
+  --gutter: max(var(--gutter-min), calc((100% - 1100px) / 2));
+  padding: 4rem var(--gutter);
   background: var(--cream);
   color: var(--charcoal);
   --card-bg: #ffffff;
   --border: rgba(28, 28, 28, 0.12);
+  /* stops the sticky header from covering the top of a section */
+  scroll-margin-top: 7rem;
 }
 
-/* dark sections: edit this list if you change the section order */
-#gallery,
-#testimonials,
-#services {
+/* dark sections: edit this list if you change the section order.
+   Page order alternates: about (light), services (dark), gallery (light),
+   coaches (dark), pricing (light), testimonials (dark), contact (light). */
+#services,
+#coaches,
+#testimonials {
   background: var(--charcoal);
   color: var(--cream);
   --card-bg: var(--charcoal-light);
   --border: rgba(253, 251, 247, 0.15);
-}
-
-/* keeps section content from stretching too wide */
-section > * {
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 section h2 {
@@ -84,6 +93,7 @@ section h2::after {
 section > p {
   margin-bottom: 2rem;
 }
+
 /* ===== Navbar ===== */
 header {
   position: sticky;
@@ -98,8 +108,10 @@ nav {
   margin: 0 auto;
   padding: 0.75rem 1.25rem;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
+  gap: 0.5rem 1.5rem;
 }
 
 .logo {
@@ -113,7 +125,9 @@ nav {
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
 }
 
 .nav-links a {
@@ -172,7 +186,6 @@ nav {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2rem;
   background: linear-gradient(135deg, #111111, var(--charcoal) 60%, #2c2510);
   color: var(--cream);
 }
@@ -191,7 +204,7 @@ nav {
   margin-bottom: 1rem;
 }
 
-.hero-text p:last-child {
+.hero-text > p:not(.eyebrow) {
   max-width: 520px;
 }
 
@@ -199,14 +212,15 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  margin-top: 2rem;
 }
 
 /* ===== Trust strip ===== */
 #trust-strip {
+  padding: 1.5rem var(--gutter);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  padding: 1.5rem 1.25rem;
   background: var(--gold);
   color: var(--charcoal);
   text-align: center;
@@ -244,6 +258,42 @@ nav {
   font-size: 1.6rem;
   color: var(--gold);
   margin-bottom: 0.5rem;
+}
+
+/* ===== Gallery ===== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e5e2da; /* shown while the image loads */
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* 9 images in 2 columns leaves one orphan, so the last one spans the row */
+.gallery-item:last-child {
+  grid-column: span 2;
+}
+
+.gallery-item:last-child img {
+  aspect-ratio: 16 / 9;
+}
+
+@media (hover: hover) {
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
 }
 
 /* ===== Coaches ===== */
@@ -284,6 +334,11 @@ nav {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.5rem;
+}
+
+/* the darker gold is for light backgrounds; coaches is now a dark section */
+#coaches .coach-role {
+  color: var(--gold);
 }
 
 .coach-card p:last-child {
@@ -428,4 +483,91 @@ footer {
   padding: 2rem 1.25rem;
   font-size: 0.85rem;
   border-top: 2px solid var(--gold);
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gallery-item img {
+    transition: none;
+  }
+
+  .gallery-item:hover img {
+    transform: none;
+  }
+}
+
+/* ===== Tablet (600px and up) ===== */
+@media (min-width: 600px) {
+  :root {
+    --gutter-min: 2rem;
+  }
+
+  section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  #hero h1 {
+    font-size: 5rem;
+  }
+
+  #trust-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+  }
+
+  .services-grid,
+  .testimonials-grid,
+  .coaches-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  /* 9 images fit a 3x3 grid, so undo the orphan fix */
+  .gallery-item:last-child {
+    grid-column: auto;
+  }
+
+  .gallery-item:last-child img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ===== Desktop (900px and up) ===== */
+@media (min-width: 900px) {
+  /* the 6-link nav only fits on one row from here up */
+  nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    gap: 1.75rem;
+  }
+
+  section {
+    scroll-margin-top: 4.5rem;
+  }
+
+  #hero h1 {
+    font-size: 6.5rem;
+  }
+
+  .services-grid,
+  .coaches-grid,
+  .pricing-grid,
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
