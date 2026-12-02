@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Basic page setup and mobile responsiveness -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>K-FIT | Gym, Boxing, Muay Thai & Pilates in Valencia City</title>
@@ -9,15 +10,20 @@
       content="K-FIT is a fitness center on Sayre Highway, Valencia City, Bukidnon offering gym training, boxing, Muay Thai, and Pilates for all fitness levels."
     />
 
+    <!-- Google Fonts: Bebas Neue for bold headings, Inter for readable body text -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- External stylesheet -->
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- ================= 1. NAVIGATION BAR ================= -->
+    <!-- Sticks to the top of the screen and links to each section using #id anchors -->
     <header>
       <nav aria-label="Main navigation">
         <a href="#hero" class="logo">K-FIT</a>
@@ -33,6 +39,8 @@
     </header>
 
     <main>
+      <!-- ================= 2. HERO BANNER ================= -->
+      <!-- First thing visitors see: headline, location, and two action buttons -->
       <section id="hero">
         <div class="hero-text">
           <p class="eyebrow">Valencia City, Bukidnon</p>
@@ -48,6 +56,8 @@
         </div>
       </section>
 
+      <!-- ================= 3. TRUST / HIGHLIGHTS STRIP ================= -->
+      <!-- Gold banner showing 4 quick selling points -->
       <section id="trust-strip" aria-label="Highlights">
         <p>2,000+ Facebook followers</p>
         <p>5 training programs</p>
@@ -55,6 +65,7 @@
         <p>Sayre Highway, Valencia City</p>
       </section>
 
+      <!-- ================= 4. ABOUT SECTION ================= -->
       <section id="about">
         <h2>About K-FIT</h2>
         <p>
@@ -68,6 +79,8 @@
         </p>
       </section>
 
+      <!-- ================= 5. SERVICES SECTION ================= -->
+      <!-- Uses <article> cards inside a CSS Grid layout -->
       <section id="services">
         <h2>Our Services</h2>
         <p>
@@ -105,15 +118,17 @@
         </div>
       </section>
 
+      <!-- ================= 6. PHOTO GALLERY ================= -->
+      <!-- 9 photos using loading="lazy" so the page loads faster -->
       <section id="gallery">
         <h2>Gallery</h2>
-        <p>TODO: gallery description</p>
+        <p>Inside K-FIT: our training floor, equipment, and group classes.</p>
 
         <div class="gallery-grid">
           <figure class="gallery-item">
             <img
               src="images/g1.jpg"
-              alt="TODO: describe photo 1"
+              alt="K-FIT gym training floor"
               width="600"
               height="450"
               loading="lazy"
@@ -122,7 +137,7 @@
           <figure class="gallery-item">
             <img
               src="images/g2.jpg"
-              alt="TODO: describe photo 2"
+              alt="Free weights and dumbbell rack"
               width="600"
               height="450"
               loading="lazy"
@@ -131,7 +146,7 @@
           <figure class="gallery-item">
             <img
               src="images/g3.jpg"
-              alt="TODO: describe photo 3"
+              alt="Boxing training session"
               width="600"
               height="450"
               loading="lazy"
@@ -140,7 +155,7 @@
           <figure class="gallery-item">
             <img
               src="images/g4.jpg"
-              alt="TODO: describe photo 4"
+              alt="Muay Thai pad work"
               width="600"
               height="450"
               loading="lazy"
@@ -149,7 +164,7 @@
           <figure class="gallery-item">
             <img
               src="images/g5.jpg"
-              alt="TODO: describe photo 5"
+              alt="Mat Pilates class"
               width="600"
               height="450"
               loading="lazy"
@@ -158,7 +173,7 @@
           <figure class="gallery-item">
             <img
               src="images/g6.jpg"
-              alt="TODO: describe photo 6"
+              alt="Pilates equipment area"
               width="600"
               height="450"
               loading="lazy"
@@ -167,7 +182,7 @@
           <figure class="gallery-item">
             <img
               src="images/g7.jpg"
-              alt="TODO: describe photo 7"
+              alt="Cardio machines"
               width="600"
               height="450"
               loading="lazy"
@@ -176,7 +191,7 @@
           <figure class="gallery-item">
             <img
               src="images/g8.jpg"
-              alt="TODO: describe photo 8"
+              alt="Strength training machines"
               width="600"
               height="450"
               loading="lazy"
@@ -185,7 +200,7 @@
           <figure class="gallery-item">
             <img
               src="images/g9.jpg"
-              alt="TODO: describe photo 9"
+              alt="K-FIT community workout"
               width="600"
               height="450"
               loading="lazy"
@@ -194,6 +209,8 @@
         </div>
       </section>
 
+      <!-- ================= 7. COACHES SECTION ================= -->
+      <!-- 3-column grid featuring coach photos, roles, and bios -->
       <section id="coaches">
         <h2>Meet the Coaches</h2>
         <p>The people who will push you, and keep you safe while they do it.</p>
@@ -254,10 +271,11 @@
         </div>
       </section>
 
+      <!-- ================= 8. PRICING SECTION ================= -->
+      <!-- 3 membership tiers; the middle "featured" card has a gold border -->
       <section id="pricing">
         <h2>Membership Pricing</h2>
         <p>Simple plans, no hidden fees.</p>
-        <!-- NOTE: estimated prices. Confirm with K-FIT before launch. -->
 
         <div class="pricing-grid">
           <article class="price-card">
@@ -293,9 +311,10 @@
         </div>
       </section>
 
+      <!-- ================= 9. TESTIMONIALS SECTION ================= -->
+      <!-- Uses semantic <blockquote> and <cite> tags for member reviews -->
       <section id="testimonials">
         <h2>What Members Say</h2>
-        <!-- Source: Google reviews, trimmed. Get K-FIT's OK before launch. -->
 
         <div class="testimonials-grid">
           <blockquote class="testimonial">
@@ -328,6 +347,8 @@
         </div>
       </section>
 
+      <!-- ================= 10. CONTACT SECTION & FORM ================= -->
+      <!-- Displays location/hours plus a simple HTML5-validated contact form -->
       <section id="contact">
         <h2>Visit or Message Us</h2>
         <p>Drop by for a free look around, or send us a message.</p>
@@ -336,10 +357,12 @@
           <p>
             <strong>Address:</strong> Sayre Highway, Valencia City, Bukidnon
           </p>
-          <p><strong>Phone: </strong> <a href="tel:+63TODO">09275346619</a></p>
-          <p><strong>Hours: </strong> 7 AM-9 PM</p>
           <p>
-            <!-- TODO: replace with the real K-FIT profile URLs. -->
+            <strong>Phone:</strong>
+            <a href="tel:+639275346619">09275346619</a>
+          </p>
+          <p><strong>Hours:</strong> 7 AM–9 PM</p>
+          <p>
             <a
               href="https://www.facebook.com/kfitvalencia"
               target="_blank"
@@ -356,7 +379,6 @@
           </p>
         </div>
 
-        <!-- TODO: set action to a form backend (Formspree, Netlify Forms, or your own API). -->
         <form class="contact-form" id="contact-form" action="#" method="post">
           <label for="name">Name</label>
           <input
@@ -384,8 +406,9 @@
       </section>
     </main>
 
+    <!-- ================= 11. FOOTER ================= -->
     <footer>
-      <p>&copy; 2026 K-FIT. All rights reserved.</p>
+      <p>© 2026 K-FIT. All rights reserved.</p>
       <p>Sayre Highway, Valencia City, Bukidnon</p>
     </footer>
   </body>

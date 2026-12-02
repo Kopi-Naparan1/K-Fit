@@ -1,15 +1,16 @@
-/* ===== Variables ===== */
+/* ================= 1. THEME VARIABLES ================= */
+/* Store colors and fonts in one place so they are easy to reuse and change */
 :root {
   --charcoal: #1c1c1c;
   --charcoal-light: #2a2a2a;
   --gold: #d4af37;
   --cream: #fdfbf7;
-  --gutter-min: 1.25rem;
   --font-heading: "Bebas Neue", sans-serif;
   --font-body: "Inter", sans-serif;
 }
 
-/* ===== Reset and base ===== */
+/* ================= 2. BASIC RESET ================= */
+/* Remove default browser spacing and make width calculations predictable */
 * {
   margin: 0;
   padding: 0;
@@ -17,6 +18,7 @@
 }
 
 html {
+  /* Smooth scrolling when clicking navbar links */
   scroll-behavior: smooth;
 }
 
@@ -36,6 +38,7 @@ a {
   color: inherit;
 }
 
+/* Keyboard focus ring for accessibility */
 a:focus-visible,
 .btn:focus-visible {
   outline: 2px solid var(--gold);
@@ -51,22 +54,26 @@ h3 {
   line-height: 1.1;
 }
 
-/* ===== Sections ===== */
+/* ================= 3. SHARED SECTION LAYOUT ================= */
+/* Every section gets consistent padding and light colors by default */
 section {
-  /* side padding grows on wide screens so content stays within 1100px */
-  --gutter: max(var(--gutter-min), calc((100% - 1100px) / 2));
-  padding: 4rem var(--gutter);
+  padding: 4rem 1.25rem;
   background: var(--cream);
   color: var(--charcoal);
   --card-bg: #ffffff;
   --border: rgba(28, 28, 28, 0.12);
-  /* stops the sticky header from covering the top of a section */
+  /* Prevents sticky header from covering the section title when jumped to */
   scroll-margin-top: 7rem;
 }
 
-/* dark sections: edit this list if you change the section order.
-   Page order alternates: about (light), services (dark), gallery (light),
-   coaches (dark), pricing (light), testimonials (dark), contact (light). */
+/* Keep content centered at max 1100px on wide screens */
+section > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Alternating dark sections for visual contrast */
 #services,
 #coaches,
 #testimonials {
@@ -81,6 +88,7 @@ section h2 {
   margin-bottom: 0.75rem;
 }
 
+/* Gold underline bar below every section heading */
 section h2::after {
   content: "";
   display: block;
@@ -94,7 +102,7 @@ section > p {
   margin-bottom: 2rem;
 }
 
-/* ===== Navbar ===== */
+/* ================= 4. NAVIGATION BAR ================= */
 header {
   position: sticky;
   top: 0;
@@ -143,7 +151,7 @@ nav {
   color: var(--gold);
 }
 
-/* ===== Buttons ===== */
+/* ================= 5. BUTTONS ================= */
 .btn {
   display: inline-block;
   padding: 0.8rem 1.6rem;
@@ -160,6 +168,7 @@ nav {
     color 0.2s;
 }
 
+/* Solid gold button */
 .btn-primary {
   background: var(--gold);
   color: var(--charcoal);
@@ -170,6 +179,7 @@ nav {
   color: var(--gold);
 }
 
+/* Outlined gold button */
 .btn-secondary {
   background: transparent;
   color: var(--gold);
@@ -180,7 +190,7 @@ nav {
   color: var(--charcoal);
 }
 
-/* ===== Hero ===== */
+/* ================= 6. HERO SECTION ================= */
 #hero {
   min-height: 80vh;
   display: flex;
@@ -188,6 +198,10 @@ nav {
   justify-content: center;
   background: linear-gradient(135deg, #111111, var(--charcoal) 60%, #2c2510);
   color: var(--cream);
+}
+
+.hero-text {
+  width: 100%;
 }
 
 .eyebrow {
@@ -215,11 +229,11 @@ nav {
   margin-top: 2rem;
 }
 
-/* ===== Trust strip ===== */
+/* ================= 7. TRUST STRIP ================= */
 #trust-strip {
-  padding: 1.5rem var(--gutter);
+  padding: 1.5rem 1.25rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr; /* 2 columns on mobile */
   gap: 1rem;
   background: var(--gold);
   color: var(--charcoal);
@@ -233,16 +247,16 @@ nav {
   letter-spacing: 0.05em;
 }
 
-/* ===== About ===== */
+/* ================= 8. ABOUT SECTION ================= */
 #about p {
-  max-width: 65ch;
+  max-width: 65ch; /* Limits line length for comfortable reading */
   margin-bottom: 1rem;
 }
 
-/* ===== Services ===== */
+/* ================= 9. SERVICES CARDS ================= */
 .services-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr; /* 1 column on mobile */
   gap: 1.25rem;
 }
 
@@ -260,28 +274,27 @@ nav {
   margin-bottom: 0.5rem;
 }
 
-/* ===== Gallery ===== */
+/* ================= 10. GALLERY GRID ================= */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
   gap: 0.75rem;
 }
 
 .gallery-item {
   overflow: hidden;
   border-radius: 6px;
-  background: #e5e2da; /* shown while the image loads */
+  background: #e5e2da;
 }
 
 .gallery-item img {
   width: 100%;
-  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   transition: transform 0.4s ease;
 }
 
-/* 9 images in 2 columns leaves one orphan, so the last one spans the row */
+/* Make the 9th photo span both columns on mobile so there is no empty gap */
 .gallery-item:last-child {
   grid-column: span 2;
 }
@@ -296,7 +309,7 @@ nav {
   }
 }
 
-/* ===== Coaches ===== */
+/* ================= 11. COACHES CARDS ================= */
 .coaches-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -312,7 +325,7 @@ nav {
 
 .coach-card img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1 / 1; /* Square portrait */
   object-fit: cover;
   background: #cccccc;
 }
@@ -328,7 +341,7 @@ nav {
 }
 
 .coach-role {
-  color: #9a7b14;
+  color: var(--gold);
   font-weight: 600;
   font-size: 0.85rem;
   text-transform: uppercase;
@@ -336,16 +349,11 @@ nav {
   margin-bottom: 0.5rem;
 }
 
-/* the darker gold is for light backgrounds; coaches is now a dark section */
-#coaches .coach-role {
-  color: var(--gold);
-}
-
 .coach-card p:last-child {
   padding-bottom: 1.25rem;
 }
 
-/* ===== Pricing ===== */
+/* ================= 12. PRICING CARDS ================= */
 .pricing-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -360,6 +368,7 @@ nav {
   text-align: center;
 }
 
+/* Highlights the recommended Monthly plan */
 .price-card.featured {
   border: 2px solid var(--gold);
 }
@@ -378,7 +387,6 @@ nav {
 .price span {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  color: inherit;
   opacity: 0.7;
 }
 
@@ -392,6 +400,7 @@ nav {
   border-bottom: 1px solid var(--border);
 }
 
+/* Dark button style inside light pricing cards */
 .price-card .btn-secondary {
   color: var(--charcoal);
   border-color: var(--charcoal);
@@ -402,7 +411,7 @@ nav {
   color: var(--cream);
 }
 
-/* ===== Testimonials ===== */
+/* ================= 13. TESTIMONIALS ================= */
 .testimonials-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -428,7 +437,7 @@ nav {
   font-weight: 600;
 }
 
-/* ===== Contact ===== */
+/* ================= 14. CONTACT & FORM ================= */
 .contact-info {
   margin-bottom: 2rem;
 }
@@ -475,7 +484,7 @@ nav {
   align-self: flex-start;
 }
 
-/* ===== Footer ===== */
+/* ================= 15. FOOTER ================= */
 footer {
   background: var(--charcoal);
   color: var(--cream);
@@ -485,30 +494,11 @@ footer {
   border-top: 2px solid var(--gold);
 }
 
-/* ===== Reduced motion ===== */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .gallery-item img {
-    transition: none;
-  }
-
-  .gallery-item:hover img {
-    transform: none;
-  }
-}
-
-/* ===== Tablet (600px and up) ===== */
+/* ================= 16. RESPONSIVE BREAKPOINTS ================= */
+/* Tablet (600px and wider): switch 1-column grids to 2 or 3 columns */
 @media (min-width: 600px) {
-  :root {
-    --gutter-min: 2rem;
-  }
-
   section {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    padding: 5rem 2rem;
   }
 
   #hero h1 {
@@ -517,10 +507,6 @@ footer {
 
   #trust-strip {
     grid-template-columns: repeat(4, 1fr);
-  }
-
-  .nav-links a {
-    font-size: 0.9rem;
   }
 
   .services-grid,
@@ -534,7 +520,7 @@ footer {
     gap: 1rem;
   }
 
-  /* 9 images fit a 3x3 grid, so undo the orphan fix */
+  /* Reset 9th gallery photo back to normal since 9 fits evenly into 3x3 */
   .gallery-item:last-child {
     grid-column: auto;
   }
@@ -544,9 +530,8 @@ footer {
   }
 }
 
-/* ===== Desktop (900px and up) ===== */
+/* Desktop (900px and wider): single-row navbar and 3-column card grids */
 @media (min-width: 900px) {
-  /* the 6-link nav only fits on one row from here up */
   nav {
     flex-wrap: nowrap;
     justify-content: space-between;
