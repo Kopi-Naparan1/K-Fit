@@ -244,7 +244,7 @@ nav {
 #trust-strip p {
   margin: 0; /* Removes any extra bottom margin from general section rules */
   border: 2px solid black;
-  padding: 0.5rem; /* optional: gives breathing room inside your black border */
+  padding: 0.5rem; /* gives breathing room inside the black border */
   font-weight: 600;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -261,7 +261,6 @@ nav {
 }
 
 /* ================= 8. ABOUT SECTION ================= */
-
 .about-layout {
   display: flex;
   flex-direction: column;
@@ -279,17 +278,23 @@ nav {
 
 .about-image {
   flex: 3; /* Takes 3/5 (60%) of the width on desktop */
-  min-height: 280px; /* Keeps the box visible until you add an <img> */
-
-  border-radius: 6px; /* Matches the rounded corners on your cards and gallery */
+  border-radius: 6px; /* Matches the rounded corners on cards and gallery */
 }
+
 .about-image img {
   max-height: 80vh;
   border-radius: 6px;
 }
 
-.about-copy a {
-  padding: 0rem 1.6rem;
+/* Outlined button on a light background: charcoal for readable contrast */
+#about .btn-secondary {
+  color: var(--charcoal);
+  border-color: var(--charcoal);
+}
+
+#about .btn-secondary:hover {
+  background: var(--charcoal);
+  color: var(--cream);
 }
 
 /* ================= 9. SERVICES CARDS ================= */
@@ -342,6 +347,7 @@ nav {
   aspect-ratio: 16 / 9;
 }
 
+/* Hover zoom only on devices that have a real hover (not touch screens) */
 @media (hover: hover) {
   .gallery-item:hover img {
     transform: scale(1.05);
@@ -477,10 +483,16 @@ nav {
 }
 
 /* ================= 14. CONTACT & FORM ================= */
+/* Mobile: info stacked above the form. Desktop: side by side (see breakpoint) */
 #contact .contact-layout {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 2rem;
+}
+
+.contact-copy {
+  flex: 2;
 }
 
 .contact-info {
@@ -495,14 +507,9 @@ nav {
   color: #9a7b14;
   font-weight: 600;
 }
-.contact-layout.contact-copy {
-  flex: 2;
-  flex-direction: column;
-  display: flex;
-}
+
 .contact-form {
   flex: 3;
-
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -535,6 +542,13 @@ nav {
 .contact-form .btn {
   margin-top: 0.75rem;
   align-self: flex-start;
+}
+
+/* Confirmation message shown after the form is submitted */
+#form-status {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: #9a7b14;
 }
 
 /* ================= 15. FOOTER ================= */
@@ -601,6 +615,7 @@ footer {
   #hero h1 {
     font-size: 6.5rem;
   }
+
   .about-layout {
     flex-direction: row;
     align-items: center;
