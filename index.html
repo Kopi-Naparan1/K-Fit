@@ -10,6 +10,12 @@
       content="K-FIT is a fitness center on Sayre Highway, Valencia City, Bukidnon offering gym training, boxing, Muay Thai, and Pilates for all fitness levels."
     />
 
+    <!-- Inline emoji favicon (avoids a 404 for favicon.ico) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥊</text></svg>"
+    />
+
     <!-- Google Fonts: Bebas Neue for bold headings, Inter for readable body text -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,17 +72,35 @@
       </section>
 
       <!-- ================= 4. ABOUT SECTION ================= -->
+      <!-- Wrapper div keeps the 2-column layout aligned with the 1100px site container -->
       <section id="about">
-        <h2>About K-FIT</h2>
-        <p>
-          K-FIT is a fitness center on Sayre Highway in Valencia City, Bukidnon.
-          We offer strength training, combat sports, and Pilates for people of
-          all ages and fitness levels.
-        </p>
-        <p>
-          Our goal is simple: give you a clean space, experienced coaches, and a
-          community that keeps you showing up.
-        </p>
+        <div class="about-layout">
+          <div class="about-copy">
+            <h2>About K-FIT</h2>
+            <p>
+              K-FIT is a fitness center on Sayre Highway in Valencia City,
+              Bukidnon. We offer strength training, combat sports, and Pilates
+              for people of all ages and fitness levels.
+            </p>
+            <p>
+              Our goal is simple: give you a clean space, experienced coaches,
+              and a community that keeps you showing up.
+            </p>
+            <a href="#services" class="btn btn-secondary learn-more"
+              >Learn more</a
+            >
+          </div>
+
+          <!-- Gym photo (relative path so it works on GitHub Pages) -->
+          <div class="about-image">
+            <img
+              src="images/about.jfif"
+              alt="Inside the K-FIT gym"
+              width="800"
+              height="600"
+            />
+          </div>
+        </div>
       </section>
 
       <!-- ================= 5. SERVICES SECTION ================= -->
@@ -348,61 +372,68 @@
       </section>
 
       <!-- ================= 10. CONTACT SECTION & FORM ================= -->
-      <!-- Displays location/hours plus a simple HTML5-validated contact form -->
+      <!-- Displays location/hours plus an HTML5-validated contact form handled by script.js -->
       <section id="contact">
-        <h2>Visit or Message Us</h2>
-        <p>Drop by for a free look around, or send us a message.</p>
+        <div class="contact-layout">
+          <div class="contact-copy">
+            <h2>Visit or Message Us</h2>
+            <p>Drop by for a free look around, or send us a message.</p>
 
-        <div class="contact-info">
-          <p>
-            <strong>Address:</strong> Sayre Highway, Valencia City, Bukidnon
-          </p>
-          <p>
-            <strong>Phone:</strong>
-            <a href="tel:+639275346619">09275346619</a>
-          </p>
-          <p><strong>Hours:</strong> 7 AM–9 PM</p>
-          <p>
-            <a
-              href="https://www.facebook.com/kfitvalencia"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Facebook</a
-            >
-            |
-            <a
-              href="https://www.instagram.com/kfitvalencia/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Instagram</a
-            >
-          </p>
+            <div class="contact-info">
+              <p>
+                <strong>Address:</strong> Sayre Highway, Valencia City, Bukidnon
+              </p>
+              <p>
+                <strong>Phone:</strong>
+                <a href="tel:+639275346619">09275346619</a>
+              </p>
+              <p><strong>Hours:</strong> 7 AM–9 PM</p>
+              <p>
+                <a
+                  href="https://www.facebook.com/kfitvalencia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Facebook</a
+                >
+                |
+                <a
+                  href="https://www.instagram.com/kfitvalencia/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Instagram</a
+                >
+              </p>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <label for="name">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+            />
+
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+
+            <!-- Confirmation text is filled in by script.js after submit -->
+            <p id="form-status" role="status"></p>
+          </form>
         </div>
-
-        <form class="contact-form" id="contact-form" action="#" method="post">
-          <label for="name">Name</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            autocomplete="name"
-            required
-          />
-
-          <label for="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="email"
-            required
-          />
-
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-
-          <button type="submit" class="btn btn-primary">Send Message</button>
-        </form>
       </section>
     </main>
 
@@ -411,5 +442,8 @@
       <p>© 2026 K-FIT. All rights reserved.</p>
       <p>Sayre Highway, Valencia City, Bukidnon</p>
     </footer>
+
+    <!-- Form behavior; defer runs it after the HTML is parsed -->
+    <script src="script.js" defer></script>
   </body>
 </html>
